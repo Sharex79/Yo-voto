@@ -1,0 +1,120 @@
+1: Vivienda
+Propuesta 1: Frenar la especulación inmobiliaria.
+Propuesta 2: Limitar compras de extranjeros y no residentes.
+Propuesta 3: Regular los alquileres.
+Propuesta 4: Alquileres más estables.
+Propuesta 5: Frenar desahucios vulnerables.
+Propuesta extra: No regular los alquileres.
+2: Empleo y trabajo
+Propuesta 1: Menos jornada, mismo sueldo.
+Propuesta 2: Controlar horarios y horas extra.
+Propuesta 3: Recuperar derechos frente al despido.
+Propuesta 4: Salario mínimo propio o de referencia.
+Propuesta 5: Reducir la precariedad.
+Propuesta extra: Mantener las reformas de 2010 y 2012.
+3: Economía y empresas
+Propuesta 1: Aliviar cargas a los autónomos.
+Propuesta 2: Reducir la burocracia.
+Propuesta 3: Reindustrializar.
+Propuesta 4: Banca pública y más competencia.
+Propuesta 5: Controlar precios y oligopolios.
+Propuesta extra: No cambiar las cargas a los autónomos.
+4: Impuestos
+Propuesta 1: Bajar el IRPF.
+Propuesta 2: SMI libre de impuestos.
+Propuesta 3: Más IRPF a rentas altas y de capital.
+Propuesta 4: Gravar las grandes fortunas.
+Propuesta 5: Gravar más a las empresas.
+Propuesta extra: Bajar Sociedades.
+5: Pensiones
+Propuesta 1: Pensiones públicas ligadas al IPC.
+Propuesta 2: Subir las pensiones más bajas.
+Propuesta 3: Jubilación sin recortes tras 40 años cotizados.
+Propuesta 4: No retrasar la jubilación.
+Propuesta 5: Reducir la brecha de género.
+Propuesta extra: No ligar las pensiones al IPC.
+
+
+
+
+
+
+1: Vivienda - Propuesta 1: Prohibir o limitar la compra especulativa de vivienda
+A favor: EH Bildu, Compromís, Podemos, Adelante, PSOE, ERC, Junts, Vox, PNV, BNG.
+Contra: no consta.
+1: Vivienda - Propuesta 2: Limitar la compra por extranjeros o no residentes
+A favor: EH Bildu, Compromís, Podemos, CC, Vox.
+Contra: no consta.
+1: Vivienda - Propuesta 3: Topar o regular los alquileres y declarar zonas tensionadas
+A favor: Podemos, FA, Adelante, BNG, Compromís, EH Bildu, PSOE, ERC (a través de competencias, art. 150.1 CE).
+Contra: PP, Vox, Junts.
+1: Vivienda - Propuesta 4: Contratos de alquiler estables (indefinidos o con prórroga automática)
+A favor: EH Bildu, Podemos, Compromís, BNG, Adelante, FA, PNV.
+Contra: no consta.
+1: Vivienda - Propuesta 5: Frenar desahucios de familias vulnerables
+A favor: EH Bildu, Compromís, BNG, FA, Adelante, PNV (con matices), Junts (con matices).
+Contra: no consta.
+1: Vivienda - Propuesta extra (contraria a la 3): No regular los alquileres y declarar zonas 
+A favor: PP, Vox, Junts.
+2: Empleo y trabajo - Propuesta 1: Reducir la jornada laboral sin bajar salarios
+A favor: EH Bildu, Compromís, Adelante, FA, BNG, Podemos, PSOE.
+Contra: no consta (PP y Vox no lo recogen).
+2: Empleo y trabajo - Propuesta 2: Registro horario digital y límites a las horas extra
+A favor: EH Bildu, PSOE, FA, BNG, Podemos, Adelante, Compromís.
+Contra: no consta.
+2: Empleo y trabajo - Propuesta 3: Despido, recuperar derechos de las reformas de 2010 y 2012
+A favor: Podemos, ERC, EH Bildu, Compromís, Adelante.
+Contra: Vox.
+2: Empleo y trabajo - Propuesta 4: Salario mínimo propio o nivel de referencia
+A favor: EH Bildu, ERC, Junts, BNG, PNV, Compromís, Adelante, FA.
+Contra: no consta.
+2: Empleo y trabajo - Propuesta 5: Periodo de prueba y precariedad
+A favor: EH Bildu, BNG, Podemos, PSOE, Adelante, FA.
+Contra: no consta.
+2: Empleo y trabajo - Propuesta extra (contraria a la 3): no recuperar derechos de las reformas de 2010 y 2012
+A favor:PP y Vox
+Contra: los partidos de la Propuesta 1.
+3: Economía y empresas - Propuesta 1: Autónomos, cuotas, cese de actividad e IVA
+A favor: Vox, PP, Adelante, Podemos, CC, PNV, Compromís, FA, Junts, ERC.
+Contra: no consta.
+3: Economía y empresas - Propuesta 2: Reducir burocracia y trabas regulatorias
+A favor: Vox, PP, PNV, Junts, FA.
+Contra: no consta.
+3: Economía y empresas - Propuesta 3: Industria y reindustrialización
+A favor: Vox, PNV, EH Bildu, FA, Adelante, BNG, ERC, CC, PP.
+Contra: no consta.
+3: Economía y empresas - Propuesta 4: Banca pública y competencia bancaria
+A favor: FA, Adelante, ERC, Compromís, PNV.
+Contra: no consta.
+3: Economía y empresas - Propuesta 5: Control de precios, márgenes y oligopolios
+A favor: EH Bildu, FA, Adelante, Compromís, Podemos.
+Contra: no consta.
+3: Economía y empresas - Propuesta extra (contraria a la 1): No cambiar las cuotas, el cese de actividad ni el IVA de los autónomos
+A favor: ningún partido aparece defendiéndola.
+Contra: los partidos de la Propuesta 1.
+4: Impuestos - Propuesta 1: Rebajar el IRPF
+A favor: PP, Vox, Junts, PSOE, Adelante.
+Contra: no consta.
+4: Impuestos - Propuesta 2: El SMI no tributa
+A favor: PP, FA, Podemos.
+Contra: no consta.
+4: Impuestos - Propuesta 3: Subir el IRPF a rentas altas y equiparar capital y trabajo
+A favor: Adelante, ERC, FA, BNG.
+Contra: no consta.
+4: Impuestos - Propuesta 4: Impuesto a grandes fortunas y patrimonio
+A favor: Podemos, FA, Adelante, EH Bildu, PSOE.
+Contra: no consta.
+4: Impuestos - Propuesta 5: Sociedades y beneficios extraordinarios (gravar más)
+A favor: Podemos, FA, Adelante, EH Bildu, Compromís.
+Contra (proponen rebajar Sociedades): Vox, Junts.
+4: Impuestos - Propuesta extra (contraria a la 5) Rebajar Sociedades: A favor:Vox y Junts
+Contra: los partidos de la Propuesta 1.
+5: Pensiones - Propuesta 1: Revalorización con el IPC y blindaje del sistema público
+A favor: PSOE, EH Bildu, PNV, Compromís, Adelante, Podemos.
+Contra: no consta.
+5: Pensiones - Propuesta 2: Subir pensiones mínimas y no contributivas
+A favor: EH Bildu, Adelante, PNV, Podemos, CC.
+Contra: no consta.
+5: Pensiones - Propuesta 3: Jubilación sin penalización con 40 años cotizados
+A favor: EH Bildu, PNV, Junts, Compromís, Adelante, BNG (desde 35 años), Podemos y ERC (jubilación anticipada en sectores duros).
+Contra: no consta.

@@ -1,0 +1,182 @@
+[
+  {
+    "id": "vivienda-1",
+    "categoria": "Vivienda",
+    "frase": "Prohibir o limitar la compra especulativa de vivienda",
+    "partidos": ["EH Bildu", "Compromís", "Podemos", "Adelante", "PSOE", "ERC", "Junts", "Vox", "PNV", "BNG"]
+  },
+  {
+    "id": "vivienda-2",
+    "categoria": "Vivienda",
+    "frase": "Limitar la compra por extranjeros o no residentes",
+    "partidos": ["EH Bildu", "Compromís", "Podemos", "CC", "Vox"]
+  },
+  {
+    "id": "vivienda-3",
+    "categoria": "Vivienda",
+    "frase": "Topar o regular los alquileres y declarar zonas tensionadas",
+    "partidos": ["Podemos", "FA", "Adelante", "BNG", "Compromís", "EH Bildu", "PSOE", "ERC"]
+  },
+  {
+    "id": "vivienda-4",
+    "categoria": "Vivienda",
+    "frase": "Contratos de alquiler estables, indefinidos o con prórroga automática",
+    "partidos": ["EH Bildu", "Podemos", "Compromís", "BNG", "Adelante", "FA", "PNV"]
+  },
+  {
+    "id": "vivienda-5",
+    "categoria": "Vivienda",
+    "frase": "Frenar desahucios de familias vulnerables",
+    "partidos": ["EH Bildu", "Compromís", "BNG", "FA", "Adelante", "PNV", "Junts"]
+  },
+  {
+    "id": "vivienda-extra",
+    "categoria": "Vivienda",
+    "frase": "No regular los alquileres ni declarar zonas tensionadas",
+    "partidos": ["PP", "Vox", "Junts"]
+  },
+  {
+    "id": "empleo-1",
+    "categoria": "Empleo y trabajo",
+    "frase": "Reducir la jornada laboral sin bajar salarios",
+    "partidos": ["EH Bildu", "Compromís", "Adelante", "FA", "BNG", "Podemos", "PSOE"]
+  },
+  {
+    "id": "empleo-2",
+    "categoria": "Empleo y trabajo",
+    "frase": "Registro horario digital y límites a las horas extra",
+    "partidos": ["EH Bildu", "PSOE", "FA", "BNG", "Podemos", "Adelante", "Compromís"]
+  },
+  {
+    "id": "empleo-3",
+    "categoria": "Empleo y trabajo",
+    "frase": "Recuperar derechos frente al despido",
+    "partidos": ["Podemos", "ERC", "EH Bildu", "Compromís", "Adelante"]
+  },
+  {
+    "id": "empleo-4",
+    "categoria": "Empleo y trabajo",
+    "frase": "Establecer un salario mínimo propio o un nivel de referencia",
+    "partidos": ["EH Bildu", "ERC", "Junts", "BNG", "PNV", "Compromís", "Adelante", "FA"]
+  },
+  {
+    "id": "empleo-5",
+    "categoria": "Empleo y trabajo",
+    "frase": "Reducir la precariedad y limitar el periodo de prueba",
+    "partidos": ["EH Bildu", "BNG", "Podemos", "PSOE", "Adelante", "FA"]
+  },
+  {
+    "id": "empleo-extra",
+    "categoria": "Empleo y trabajo",
+    "frase": "No recuperar los derechos de las reformas de 2010 y 2012",
+    "partidos": ["PP", "Vox"]
+  },
+  {
+    "id": "economia-1",
+    "categoria": "Economía y empresas",
+    "frase": "Aliviar cuotas, cese de actividad e IVA de los autónomos",
+    "partidos": ["Vox", "PP", "Adelante", "Podemos", "CC", "PNV", "Compromís", "FA", "Junts", "ERC"]
+  },
+  {
+    "id": "economia-2",
+    "categoria": "Economía y empresas",
+    "frase": "Reducir burocracia y trabas regulatorias",
+    "partidos": ["Vox", "PP", "PNV", "Junts", "FA"]
+  },
+  {
+    "id": "economia-3",
+    "categoria": "Economía y empresas",
+    "frase": "Impulsar la industria y la reindustrialización",
+    "partidos": ["Vox", "PNV", "EH Bildu", "FA", "Adelante", "BNG", "ERC", "CC", "PP"]
+  },
+  {
+    "id": "economia-4",
+    "categoria": "Economía y empresas",
+    "frase": "Crear banca pública y aumentar la competencia bancaria",
+    "partidos": ["FA", "Adelante", "ERC", "Compromís", "PNV"]
+  },
+  {
+    "id": "economia-5",
+    "categoria": "Economía y empresas",
+    "frase": "Controlar precios, márgenes y oligopolios",
+    "partidos": ["EH Bildu", "FA", "Adelante", "Compromís", "Podemos"]
+  },
+  {
+    "id": "economia-extra",
+    "categoria": "Economía y empresas",
+    "frase": "No cambiar las cuotas, el cese de actividad ni el IVA de los autónomos",
+    "partidos": []
+  },
+  {
+    "id": "impuestos-1",
+    "categoria": "Impuestos",
+    "frase": "Rebajar el IRPF",
+    "partidos": ["PP", "Vox", "Junts", "PSOE", "Adelante"]
+  },
+  {
+    "id": "impuestos-2",
+    "categoria": "Impuestos",
+    "frase": "Eximir el salario mínimo interprofesional de impuestos",
+    "partidos": ["PP", "FA", "Podemos"]
+  },
+  {
+    "id": "impuestos-3",
+    "categoria": "Impuestos",
+    "frase": "Subir el IRPF a rentas altas y equiparar capital y trabajo",
+    "partidos": ["Adelante", "ERC", "FA", "BNG"]
+  },
+  {
+    "id": "impuestos-4",
+    "categoria": "Impuestos",
+    "frase": "Crear un impuesto a las grandes fortunas y al patrimonio",
+    "partidos": ["Podemos", "FA", "Adelante", "EH Bildu", "PSOE"]
+  },
+  {
+    "id": "impuestos-5",
+    "categoria": "Impuestos",
+    "frase": "Gravar más a las sociedades y los beneficios extraordinarios",
+    "partidos": ["Podemos", "FA", "Adelante", "EH Bildu", "Compromís"]
+  },
+  {
+    "id": "impuestos-extra",
+    "categoria": "Impuestos",
+    "frase": "Rebajar el impuesto de sociedades",
+    "partidos": ["Vox", "Junts"]
+  },
+  {
+    "id": "pensiones-1",
+    "categoria": "Pensiones",
+    "frase": "Revalorizar las pensiones con el IPC y blindar el sistema público",
+    "partidos": ["PSOE", "EH Bildu", "PNV", "Compromís", "Adelante", "Podemos"]
+  },
+  {
+    "id": "pensiones-2",
+    "categoria": "Pensiones",
+    "frase": "Subir las pensiones mínimas y las no contributivas",
+    "partidos": ["EH Bildu", "Adelante", "PNV", "Podemos", "CC"]
+  },
+  {
+    "id": "pensiones-3",
+    "categoria": "Pensiones",
+    "frase": "Jubilación sin penalización tras 40 años cotizados",
+    "partidos": ["EH Bildu", "PNV", "Junts", "Compromís", "Adelante", "BNG", "Podemos", "ERC"]
+  },
+  {
+    "id": "pensiones-4",
+    "categoria": "Pensiones",
+    "frase": "No retrasar la edad de jubilación",
+    "partidos": []
+  },
+  {
+    "id": "pensiones-5",
+    "categoria": "Pensiones",
+    "frase": "Reducir la brecha de género en las pensiones",
+    "partidos": []
+  },
+  {
+    "id": "pensiones-extra",
+    "categoria": "Pensiones",
+    "frase": "No ligar las pensiones al IPC",
+    "partidos": []
+  }
+]
