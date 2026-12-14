@@ -125,6 +125,7 @@
   width: 100%;
   aspect-ratio: 16 / 9;
   display: block;
+  box-sizing: border-box;
   object-fit: contain;
   padding: 24px;
   background: #f5f5f5;
@@ -187,6 +188,13 @@
 
   .programas__tarjeta:nth-child(10) {
     grid-column: 2;
+  }
+}
+
+@media (max-width: 699px) {
+  .programas__tarjeta {
+    width: min(100%, 280px);
+    margin: 0 auto;
   }
 }
 

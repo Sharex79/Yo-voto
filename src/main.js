@@ -666,9 +666,8 @@ app.addEventListener('click', (evento) => {
     cabeceraInformacion.dataset.scrollAlFinal = String(estaAlFinalDelDocumento());
     if (navbarMovilMedia.matches) {
       cabeceraInformacion.classList.remove('header-informacion--scroll-oculto');
-    } else {
-      cabeceraInformacion.classList.add('header-informacion--oculta');
     }
+    cabeceraInformacion.classList.remove('header-informacion--oculta');
     cabeceraInformacion.classList.add('header-informacion--ajustes-abiertos');
     capa?.classList.add('navbar-informacion__ajustes-capa--abierta');
     capa?.setAttribute('aria-hidden', 'false');

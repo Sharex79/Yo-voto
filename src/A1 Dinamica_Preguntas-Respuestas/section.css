@@ -4,9 +4,9 @@
 
 .dinamica__base {
   display: block;
-  width: 100%;
+  width: calc(100% - 48px);
   height: 900px;
-  margin-top: 24px;
+  margin: 24px auto 0;
   overflow: hidden;
   border: 0;
 }
@@ -173,9 +173,9 @@
     position: absolute;
     z-index: 0;
     inset: -40px;
-    background: url('/fondo_esquema.jpg') center / cover no-repeat;
+    background: url('/Fondo%20WEB.jpg') center / cover no-repeat;
     content: '';
-    filter: blur(40px);
+    filter: blur(8px);
     transform: scale(1.05);
     pointer-events: none;
   }

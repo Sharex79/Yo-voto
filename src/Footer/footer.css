@@ -40,7 +40,7 @@
 .footer-informacion__contacto h2,
 .footer-informacion__legales h2 {
   margin: 0 0 12px;
-  color: #202431;
+  color: #252525;
   font-size: 18px;
 }
 
@@ -59,9 +59,9 @@
 .footer-informacion__botones button,
 .footer-informacion__legales-lista button {
   padding: 8px 14px;
-  border: 1px solid #d6dceb;
+  border: 1px solid #e5e5e5;
   border-radius: 999px;
-  color: #34405b;
+  color: #252525;
   background: #fff;
   font: inherit;
   cursor: pointer;
@@ -70,16 +70,16 @@
 
 .footer-informacion__botones button:hover,
 .footer-informacion__legales-lista button:hover {
-  border-color: #3759c7;
-  color: #3759c7;
-  background: #eef2ff;
+  border-color: #e34b43;
+  color: #e34b43;
+  background: #fbe4e2;
 }
 
 .footer-informacion__legales-lista button[aria-current='page'],
 .footer-informacion__legales-lista button[aria-current='page']:hover {
-  border-color: #142b59;
+  border-color: #c83d36;
   color: #fff;
-  background: #142b59;
+  background: #c83d36;
 }
 
 .footer-informacion__legales {
@@ -106,7 +106,7 @@
   border: 0;
   border-radius: 999px;
   color: #fff;
-  background: #142b59;
+  background: #c83d36;
   box-shadow: 0 4px 12px rgb(34 49 85 / 18%);
   font: inherit;
   font-size: 20px;
@@ -116,7 +116,7 @@
 }
 
 .footer-informacion__legales-toggle:hover {
-  background: #3759c7;
+  background: #e34b43;
   transform: translateY(1px);
 }
 
@@ -148,7 +148,7 @@
 .footer-informacion__legales-toggle:focus-visible,
 .footer-informacion__botones button:focus-visible,
 .footer-informacion__legales-lista button:focus-visible {
-  outline: 2px solid #3759c7;
+  outline: 2px solid #e34b43;
   outline-offset: 3px;
 }
 

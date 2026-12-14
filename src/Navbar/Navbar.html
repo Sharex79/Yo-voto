@@ -55,9 +55,18 @@
     <h2>Información</h2>
     <section class="navbar-informacion__grupo">
       <nav class="navbar-informacion__opciones" aria-label="Información">
-        <button type="button" data-page="informacion">¿Quiénes somos?</button>
-        <button type="button" data-page="pagina2">Leyes en España</button>
-        <button type="button" data-page="pagina3">Programas</button>
+        <button type="button" data-page="informacion">
+          <span>¿Quiénes somos?</span>
+          <span aria-hidden="true">↗</span>
+        </button>
+        <button type="button" data-page="pagina2">
+          <span>Leyes en España</span>
+          <span aria-hidden="true">↗</span>
+        </button>
+        <button type="button" data-page="pagina3">
+          <span>Programas</span>
+          <span aria-hidden="true">↗</span>
+        </button>
       </nav>
     </section>
     <button
@@ -67,7 +76,8 @@
       aria-label="Ir a Dinámica"
       title="Ir a Dinámica"
     >
-      <img src="/Logo.png" alt="" />
+      <span>Mi puzzle</span>
+      <span aria-hidden="true">↗</span>
     </button>
     <section class="navbar-informacion__grupo navbar-informacion__grupo--ajustes">
       <h2>Ajustes</h2>
@@ -78,7 +88,8 @@
           aria-haspopup="dialog"
           aria-controls="selector-idioma"
         >
-          Idioma
+          <span>Idiomas</span>
+          <span aria-hidden="true">⚙</span>
         </button>
       </nav>
     </section>

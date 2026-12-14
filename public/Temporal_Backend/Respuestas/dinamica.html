@@ -14,6 +14,15 @@
       <section class="resultado" hidden>
         <h2 class="resultado__titulo">Tu resultado</h2>
         <div class="resultado__partido"></div>
+        <div class="resultado__todos-contenedor">
+          <button
+            class="resultado__todos"
+            type="button"
+            aria-label="Ver todos los partidos y sus coincidencias"
+          >
+            <span aria-hidden="true">•••</span>
+          </button>
+        </div>
         <div class="resultado__resumen">
           <h3>Resumen de tus respuestas</h3>
           <ul class="resultado__lista"></ul>
@@ -27,8 +36,12 @@
       const resultado = document.querySelector('.resultado');
       const contenedorPartido = document.querySelector('.resultado__partido');
       const listaResumen = document.querySelector('.resultado__lista');
+      const botonTodos = document.querySelector('.resultado__todos');
       const seleccionados = new Set();
       let frases = [];
+      let rankingActual = [];
+      let estadoScrollTodos = null;
+      let dialogoTodos = null;
       let animacionMapaId = null;
       let tiempoMapaAnterior = 0;
 
@@ -48,6 +61,9 @@
       }
 
       function actualizarIntroduccionResultado(esResultado) {
+        const tituloPagina = window.parent.document.querySelector(
+          '#dinamica-titulo',
+        );
         const introduccion = window.parent.document.querySelector(
           '.dinamica__introduccion',
         );
@@ -55,6 +71,7 @@
         const texto = introduccion?.querySelector('p');
 
         if (
+          !(tituloPagina instanceof window.parent.HTMLElement) ||
           !(titulo instanceof window.parent.HTMLElement) ||
           !(texto instanceof window.parent.HTMLElement)
         ) {
@@ -62,10 +79,12 @@
         }
 
         if (esResultado) {
-          titulo.textContent = 'Tu ideología en perspectiva.';
+          tituloPagina.textContent = 'Respuesta final';
+          titulo.textContent = 'Tu respuesta final.';
           texto.textContent =
             'Estos son los partidos con los que tu ideología se entrelaza según tus respuestas.';
         } else {
+          tituloPagina.textContent = 'Dinámica de preguntas y respuestas';
           titulo.textContent = 'Cómo funciona el test.';
           texto.textContent =
             'Elige las opciones que más se acerquen a tu forma de pensar. Puedes cambiar tus selecciones antes de finalizar.';
@@ -350,7 +369,10 @@
           });
         });
 
-        const ranking = [...recuento.entries()].sort((a, b) => b[1] - a[1]);
+        rankingActual = Object.keys(partidos)
+          .map((nombre) => [nombre, recuento.get(nombre) || 0])
+          .sort((a, b) => b[1] - a[1]);
+        const ranking = rankingActual;
         if (!ranking.length) {
           const estado = document.createElement('p');
           estado.className = 'dinamica__estado';
@@ -453,6 +475,158 @@
           console.error(error);
         }
       }
+
+      function bloquearScrollTodos() {
+        if (estadoScrollTodos) {
+          return;
+        }
+
+        const cuerpo = window.parent.document.body;
+        const posicion = window.parent.scrollY;
+        estadoScrollTodos = {
+          posicion,
+          position: cuerpo.style.position,
+          top: cuerpo.style.top,
+          left: cuerpo.style.left,
+          width: cuerpo.style.width,
+          overflow: cuerpo.style.overflow,
+        };
+        cuerpo.style.position = 'fixed';
+        cuerpo.style.top = `-${posicion}px`;
+        cuerpo.style.left = '0';
+        cuerpo.style.width = '100%';
+        cuerpo.style.overflow = 'hidden';
+      }
+
+      function desbloquearScrollTodos() {
+        if (!estadoScrollTodos) {
+          return;
+        }
+
+        const cuerpo = window.parent.document.body;
+        const posicion = estadoScrollTodos.posicion;
+        cuerpo.style.position = estadoScrollTodos.position;
+        cuerpo.style.top = estadoScrollTodos.top;
+        cuerpo.style.left = estadoScrollTodos.left;
+        cuerpo.style.width = estadoScrollTodos.width;
+        cuerpo.style.overflow = estadoScrollTodos.overflow;
+        estadoScrollTodos = null;
+        window.parent.scrollTo(0, posicion);
+      }
+
+      function crearDialogoTodos() {
+        const padre = window.parent.document;
+        let estilo = padre.querySelector(
+          'link[data-dinamica-todos-estilos]',
+        );
+        if (!estilo) {
+          estilo = padre.createElement('link');
+          estilo.rel = 'stylesheet';
+          estilo.dataset.dinamicaTodosEstilos = 'true';
+          padre.head.append(estilo);
+        }
+        estilo.href = '/Temporal_Backend/Respuestas/todos.css?v=4';
+
+        let dialogo = padre.querySelector('.resultado__todos-dialogo');
+        if (!dialogo) {
+          dialogo = padre.createElement('dialog');
+          dialogo.className = 'resultado__todos-dialogo';
+          dialogo.setAttribute('aria-labelledby', 'resultado-todos-titulo');
+          padre.body.append(dialogo);
+        }
+
+        dialogo.innerHTML = `
+          <button
+            class="resultado__todos-cerrar"
+            type="button"
+            aria-label="Cerrar lista de partidos"
+          >
+            <span aria-hidden="true">×</span>
+          </button>
+          <h2 id="resultado-todos-titulo">Todos los partidos</h2>
+          <ul class="resultado__todos-lista"></ul>
+        `;
+        dialogo.onclick = (evento) => {
+          if (evento.target === dialogo) {
+            cerrarTodos();
+          }
+        };
+        dialogo.oncancel = (evento) => {
+          evento.preventDefault();
+          cerrarTodos();
+        };
+        dialogo.onclose = () => {
+          dialogo.classList.remove(
+            'resultado__todos-dialogo--abierta',
+            'resultado__todos-dialogo--cerrando',
+          );
+          desbloquearScrollTodos();
+        };
+        dialogo.querySelector('.resultado__todos-cerrar').onclick = cerrarTodos;
+
+        return dialogo;
+      }
+
+      function cerrarTodos() {
+        if (
+          !dialogoTodos.open ||
+          dialogoTodos.classList.contains('resultado__todos-dialogo--cerrando')
+        ) {
+          return;
+        }
+
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          dialogoTodos.close();
+          return;
+        }
+
+        dialogoTodos.classList.remove('resultado__todos-dialogo--abierta');
+        dialogoTodos.classList.add('resultado__todos-dialogo--cerrando');
+        window.setTimeout(() => {
+          if (dialogoTodos.open) {
+            dialogoTodos.close();
+          }
+        }, 220);
+      }
+
+      function abrirTodos() {
+        dialogoTodos = crearDialogoTodos();
+        const listaTodos = dialogoTodos.querySelector('.resultado__todos-lista');
+        const filas = rankingActual.map(([nombre, coincidencias]) => {
+          const datos = partidos[nombre];
+          const elemento = document.createElement('li');
+          const enlace = document.createElement('a');
+          enlace.className = 'resultado__todos-partido';
+          enlace.href = datos.url;
+          enlace.target = '_blank';
+          enlace.rel = 'noopener noreferrer';
+
+          const imagen = document.createElement('img');
+          imagen.src = datos.logo;
+          imagen.alt = '';
+
+          const nombrePartido = document.createElement('span');
+          nombrePartido.textContent = datos.nombre;
+
+          const numero = document.createElement('strong');
+          numero.textContent = `${coincidencias} ${
+            coincidencias === 1 ? 'coincidencia' : 'coincidencias'
+          }`;
+
+          enlace.append(imagen, nombrePartido, numero);
+          elemento.append(enlace);
+          return elemento;
+        });
+
+        listaTodos.replaceChildren(...filas);
+        bloquearScrollTodos();
+        dialogoTodos.showModal();
+        window.requestAnimationFrame(() => {
+          dialogoTodos.classList.add('resultado__todos-dialogo--abierta');
+        });
+      }
+
+      botonTodos.addEventListener('click', abrirTodos);
 
       document.querySelector('.resultado__reiniciar').addEventListener('click', () => {
         animarCambioVista(() => {
