@@ -6,8 +6,10 @@
   min-height: 208px;
   padding: 14px;
   box-sizing: border-box;
+  border-radius: 12px;
   color: #686868;
   background: #858585;
+  box-shadow: 0 8px 22px rgb(34 49 85 / 14%);
   font-size: 8px;
   letter-spacing: 0.18em;
   text-transform: uppercase;
@@ -19,8 +21,11 @@
   gap: 8px;
   margin: 48px 0;
   padding: 12px 0 10px;
+  border-radius: 12px;
   border-top: 1px solid #777;
   border-bottom: 1px solid #777;
+  background: #fff;
+  box-shadow: 0 8px 22px rgb(34 49 85 / 14%);
   text-align: center;
 }
 
@@ -42,7 +47,10 @@
 }
 
 .quienes__contenido {
-  padding-top: 18px;
+  padding: 24px 18px;
+  border-radius: 12px;
+  background: #ffffff;
+  box-shadow: 0 8px 22px rgb(34 49 85 / 14%);
 }
 
 .quienes__manifiesto {
@@ -50,15 +58,23 @@
   margin-top: 18px;
   padding: 12px;
   border: 1px solid #e34b43;
+  border-radius: 10px;
   color: #e34b43;
   font-size: 12px;
   text-decoration: none;
-  transition: color 0.2s ease, background 0.2s ease;
+  box-shadow: 0 8px 22px rgb(34 49 85 / 14%);
+  transition:
+    color 0.2s ease,
+    background 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
 .quienes__manifiesto:hover {
   color: #fff;
   background: #e34b43;
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgb(34 49 85 / 20%);
 }
 
 .quienes__manifiesto:focus-visible {

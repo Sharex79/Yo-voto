@@ -8,6 +8,12 @@
   border-top: 1px solid #e5e5e5;
 }
 
+.programas__introduccion {
+  padding: 24px 18px;
+  border-radius: 12px;
+  box-shadow: 0 8px 22px rgb(34 49 85 / 14%);
+}
+
 .programas__tarjeta {
   min-width: 0;
   transition: transform 0.2s ease;
@@ -40,6 +46,7 @@
   border-radius: 24px;
   overflow: hidden;
   background: #f5f5f5;
+  box-shadow: 0 8px 22px rgb(34 49 85 / 14%);
   cursor: pointer;
   touch-action: manipulation;
   transition: filter 0.2s ease, box-shadow 0.2s ease;
@@ -47,7 +54,7 @@
 
 .programas__slot:hover {
   filter: brightness(0.94);
-  box-shadow: 0 10px 28px rgb(0 0 0 / 12%);
+  box-shadow: 0 12px 28px rgb(34 49 85 / 20%);
 }
 
 .programas__slot:focus-visible,

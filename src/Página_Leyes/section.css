@@ -1,3 +1,10 @@
+.contenido-seccion.legalidad {
+  box-sizing: border-box;
+  padding: 24px 18px;
+  border-radius: 12px;
+  box-shadow: 0 8px 22px rgb(34 49 85 / 14%);
+}
+
 .legalidad__contenido {
   display: grid;
   gap: 24px;
@@ -64,6 +71,12 @@
   font-size: 13px;
   font-weight: 700;
   line-height: 1.65;
+}
+
+.leyes__contenido {
+  padding: 24px 18px;
+  border-radius: 12px;
+  box-shadow: 0 8px 22px rgb(34 49 85 / 14%);
 }
 
 .leyes__base {

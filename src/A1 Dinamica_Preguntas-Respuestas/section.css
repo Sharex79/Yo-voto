@@ -21,7 +21,12 @@
 }
 
 .dinamica__introduccion {
-  padding-top: 6px;
+  width: calc(100% + 7px);
+  margin-left: -12px;
+  padding: 24px 18px;
+  box-sizing: border-box;
+  border-radius: 12px;
+  box-shadow: 0 8px 22px rgb(34 49 85 / 14%);
 }
 
 .dinamica__introduccion .subtitulo-seccion {
@@ -149,6 +154,12 @@
 }
 
 @media (max-width: 600px) {
+  .dinamica__introduccion {
+    width: calc(100% + 24px) !important;
+    margin-left: -12px !important;
+    margin-right: -12px !important;
+  }
+
   .dinamica__rejilla {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }

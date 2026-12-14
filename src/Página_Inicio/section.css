@@ -19,7 +19,7 @@
 }
 
 .portada__hero:hover {
-  transform: translateY(-2px);
+  transform: translateY(-1px);
   box-shadow:
     0 24px 52px rgb(34 49 85 / 18%),
     0 -10px 34px rgb(34 49 85 / 10%),
@@ -71,7 +71,7 @@
 
 .portada__hero:hover .portada__trigger,
 .portada__hero:focus-visible .portada__trigger {
-  transform: scale(1.06);
+  transform: scale(1.02);
 }
 
 .portada__llamada {
@@ -181,7 +181,7 @@
   padding: 24px 18px 48px;
   border-radius: 12px;
   color: #252525;
-  background: #f9f9f9;
+  background: #ffffff;
   box-shadow: 0 8px 22px rgb(34 49 85 / 14%);
 }
 

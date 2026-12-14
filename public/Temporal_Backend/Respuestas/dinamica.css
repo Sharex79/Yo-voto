@@ -50,6 +50,7 @@ body {
   border-radius: 12px;
   color: #fff;
   background: #858585;
+  box-shadow: 0 8px 22px rgb(34 49 85 / 18%);
   font: inherit;
   text-align: center;
   cursor: pointer;
@@ -60,6 +61,7 @@ body {
 .dinamica__cubo:focus-visible {
   background: #a84d49;
   transform: translateY(-4px);
+  box-shadow: 0 12px 28px rgb(34 49 85 / 20%);
 }
 
 .dinamica__cubo[aria-pressed='true'] {
@@ -138,11 +140,27 @@ body {
   border: 1px solid #e5e5e5;
   border-radius: 18px;
   background: #fff;
+  box-shadow: 0 8px 22px rgb(34 49 85 / 14%);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.resultado__partido-tarjeta:hover,
+.resultado__partido-tarjeta:focus-within {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px rgb(34 49 85 / 20%);
 }
 
 .resultado__partido-tarjeta--top {
-  width: 320px;
+  width: 220px;
   max-width: 100%;
+  height: 360px;
+}
+
+.resultado__partido-tarjeta--top .resultado__partido-boton {
+  position: relative;
+  left: -5px;
+  margin-inline: auto;
+  justify-self: center;
 }
 
 .resultado__partido-tarjeta--segundo {
@@ -201,7 +219,14 @@ body {
 }
 
 .resultado__partido-tarjeta--top .resultado__partido-nombre {
-  font-size: clamp(30px, 8vw, 48px);
+  display: flex;
+  max-width: 100%;
+  min-height: 72px;
+  align-items: center;
+  justify-content: center;
+  overflow-wrap: anywhere;
+  font-size: clamp(22px, 5vw, 30px);
+  line-height: 1.05;
 }
 
 .resultado__partido-tarjeta--segundo .resultado__partido-nombre,

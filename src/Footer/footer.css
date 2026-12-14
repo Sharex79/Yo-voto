@@ -63,9 +63,15 @@
   border-radius: 999px;
   color: #252525;
   background: #fff;
+  box-shadow: 0 8px 22px rgb(34 49 85 / 14%);
   font: inherit;
   cursor: pointer;
-  transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+  transition:
+    color 0.2s ease,
+    border-color 0.2s ease,
+    background 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
 .footer-informacion__botones button:hover,
@@ -73,6 +79,8 @@
   border-color: #e34b43;
   color: #e34b43;
   background: #fbe4e2;
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgb(34 49 85 / 20%);
 }
 
 .footer-informacion__legales-lista button[aria-current='page'],
@@ -126,6 +134,8 @@
   overflow: hidden;
   opacity: 0;
   visibility: hidden;
+  border-radius: 16px;
+  box-shadow: 0 10px 26px rgb(34 49 85 / 14%);
   transition:
     max-height 0.35s ease,
     margin-top 0.35s ease,
@@ -138,6 +148,7 @@
   margin-top: 12px;
   opacity: 1;
   visibility: visible;
+  padding: 12px;
   transition:
     max-height 0.35s ease,
     margin-top 0.35s ease,
