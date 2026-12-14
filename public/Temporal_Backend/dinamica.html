@@ -23,12 +23,13 @@
 
       .dinamica {
         display: grid;
-        gap: 32px;
+        gap: 0;
       }
 
       .dinamica__grupo {
         display: grid;
-        gap: 16px;
+        gap: 28px;
+        padding-top: 32px;
         padding-bottom: 32px;
         border-bottom: 1px solid #e5e5e5;
       }
@@ -245,77 +246,6 @@
         cursor: pointer;
       }
 
-      .programas__modal {
-        width: min(520px, calc(100% - 32px));
-        max-height: calc(100dvh - 32px);
-        padding: 0;
-        overflow: auto;
-        border: 0;
-        border-radius: 16px;
-        color: #252525;
-        background: #fff;
-        box-shadow: 0 18px 60px rgb(0 0 0 / 24%);
-      }
-
-      .programas__modal-contenido {
-        position: relative;
-      }
-
-      .programas__modal-cerrar {
-        position: absolute;
-        z-index: 1;
-        top: 12px;
-        right: 12px;
-        display: grid;
-        width: 40px;
-        height: 40px;
-        place-items: center;
-        padding: 0;
-        border: 0;
-        border-radius: 50%;
-        color: #252525;
-        background: #fff;
-        box-shadow: 0 2px 10px rgb(0 0 0 / 16%);
-        font: inherit;
-        font-size: 28px;
-        cursor: pointer;
-      }
-
-      .programas__modal-imagen {
-        display: block;
-        width: 100%;
-        aspect-ratio: 16 / 9;
-        object-fit: contain;
-        padding: 24px;
-        background: #f5f5f5;
-      }
-
-      .programas__modal-texto {
-        padding: 24px;
-      }
-
-      .programas__modal-etiqueta {
-        margin: 0 0 8px;
-        color: #e34b43;
-        font-size: 10px;
-        font-weight: 700;
-        letter-spacing: 0.16em;
-        text-transform: uppercase;
-      }
-
-      .programas__modal-texto h2 {
-        margin: 0 0 12px;
-        font-family: Georgia, 'Times New Roman', serif;
-        font-size: 28px;
-      }
-
-      .programas__modal-descripcion {
-        margin: 0;
-        color: #777;
-        font-size: 14px;
-        line-height: 1.65;
-      }
-
       @media (min-width: 600px) {
         .dinamica__rejilla {
           grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -361,29 +291,11 @@
       </section>
     </main>
 
-    <dialog class="programas__modal" aria-labelledby="programas-modal-titulo">
-      <div class="programas__modal-contenido">
-        <button class="programas__modal-cerrar" type="button" aria-label="Cerrar">
-          <span aria-hidden="true">×</span>
-        </button>
-        <img class="programas__modal-imagen" src="/Logo.png" alt="" />
-        <div class="programas__modal-texto">
-          <p class="programas__modal-etiqueta">Ficha del partido</p>
-          <h2 id="programas-modal-titulo">Partido</h2>
-          <p class="programas__modal-descripcion"></p>
-        </div>
-      </div>
-    </dialog>
-
     <script>
       const test = document.querySelector('.dinamica__test');
       const resultado = document.querySelector('.resultado');
       const contenedorPartido = document.querySelector('.resultado__partido');
       const listaResumen = document.querySelector('.resultado__lista');
-      const dialogo = document.querySelector('.programas__modal');
-      const imagenModal = dialogo.querySelector('.programas__modal-imagen');
-      const tituloModal = dialogo.querySelector('#programas-modal-titulo');
-      const descripcionModal = dialogo.querySelector('.programas__modal-descripcion');
       const seleccionados = new Set();
       let frases = [];
       let animacionMapaId = null;
@@ -400,6 +312,31 @@
         const contenidoVisible = resultado.hidden ? test : resultado;
         const altura = Math.ceil(contenidoVisible.getBoundingClientRect().height + 32);
         iframe.style.height = `${altura}px`;
+      }
+
+      function actualizarIntroduccionResultado(esResultado) {
+        const introduccion = window.parent.document.querySelector(
+          '.dinamica__introduccion',
+        );
+        const titulo = introduccion?.querySelector('h2');
+        const texto = introduccion?.querySelector('p');
+
+        if (
+          !(titulo instanceof window.parent.HTMLElement) ||
+          !(texto instanceof window.parent.HTMLElement)
+        ) {
+          throw new Error('No se encontró la introducción de la dinámica.');
+        }
+
+        if (esResultado) {
+          titulo.textContent = 'Tu ideología en perspectiva.';
+          texto.textContent =
+            'Estos son los partidos con los que tu ideología se entrelaza según tus respuestas.';
+        } else {
+          titulo.textContent = 'Cómo funciona el test.';
+          texto.textContent =
+            'Elige las opciones que más se acerquen a tu forma de pensar. Puedes cambiar tus selecciones antes de finalizar.';
+        }
       }
 
       function animarCambioVista(callback) {
@@ -711,16 +648,17 @@
           const tarjeta = document.createElement('article');
           tarjeta.className = `resultado__partido-tarjeta resultado__partido-tarjeta--${variante}`;
 
-          const boton = document.createElement('button');
+          const boton = document.createElement('a');
           boton.className = 'resultado__partido-boton';
-          boton.type = 'button';
-          boton.setAttribute('aria-label', `Abrir ficha de ${datos.nombre}`);
+          boton.href = datos.url;
+          boton.target = '_blank';
+          boton.rel = 'noopener noreferrer';
+          boton.setAttribute('aria-label', `Abrir página de ${datos.nombre}`);
 
           const imagen = document.createElement('img');
           imagen.src = datos.logo;
           imagen.alt = `Logo de ${datos.nombre}`;
           boton.append(imagen);
-          boton.addEventListener('click', () => abrirPopup(datos));
 
           const nombreTarjeta = document.createElement('h3');
           nombreTarjeta.className = 'resultado__partido-nombre';
@@ -745,18 +683,11 @@
         animarCambioVista(() => {
           test.hidden = true;
           resultado.hidden = false;
+          actualizarIntroduccionResultado(true);
           ocultarMapa();
           window.parent.scrollTo(0, 0);
           window.requestAnimationFrame(ajustarAlturaIframe);
         });
-      }
-
-      function abrirPopup(datos) {
-        imagenModal.src = datos.logo;
-        imagenModal.alt = `Logo de ${datos.nombre}`;
-        tituloModal.textContent = datos.nombre;
-        descripcionModal.textContent = datos.descripcion;
-        dialogo.showModal();
       }
 
       async function cargarFrases() {
@@ -799,14 +730,6 @@
         }
       }
 
-      dialogo.querySelector('.programas__modal-cerrar').addEventListener('click', () => {
-        dialogo.close();
-      });
-      dialogo.addEventListener('click', (evento) => {
-        if (evento.target === dialogo) {
-          dialogo.close();
-        }
-      });
       document.querySelector('.resultado__reiniciar').addEventListener('click', () => {
         animarCambioVista(() => {
           seleccionados.clear();
@@ -814,6 +737,7 @@
           mostrarMapa();
           resultado.hidden = true;
           test.hidden = false;
+          actualizarIntroduccionResultado(false);
           renderizarTest();
         });
       });

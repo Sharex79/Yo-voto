@@ -15,6 +15,10 @@
   padding-top: 6px;
 }
 
+.dinamica__introduccion .subtitulo-seccion {
+  margin-bottom: 28px;
+}
+
 .dinamica__rejilla {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
