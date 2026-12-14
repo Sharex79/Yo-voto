@@ -1,0 +1,80 @@
+{
+  "Vox": {
+    "nombre": "VOX",
+    "logo": "/VOX_logo.png",
+    "descripcion": "Partido de derecha y nacional-conservador.",
+    "url": "https://www.voxespana.es/"
+  },
+  "PSOE": {
+    "nombre": "PSOE",
+    "logo": "/PSOE_logo.png",
+    "descripcion": "Partido socialdemócrata de centroizquierda.",
+    "url": "https://www.psoe.es/"
+  },
+  "PP": {
+    "nombre": "Partido Popular",
+    "logo": "/PP_logo.png",
+    "descripcion": "Partido liberal-conservador de centroderecha.",
+    "url": "https://www.pp.es/"
+  },
+  "Junts": {
+    "nombre": "Junts per Catalunya",
+    "logo": "/Junts_logo.png",
+    "descripcion": "Partido catalanista, independentista y de centroderecha.",
+    "url": "https://junts.cat/"
+  },
+  "FA": {
+    "nombre": "Frente Amplio",
+    "logo": "/FA_logo.jpg",
+    "descripcion": "Proyecto político progresista de izquierda.",
+    "url": "https://frenteamplio.info/cat/qui-som/"
+  },
+  "ERC": {
+    "nombre": "Esquerra Republicana",
+    "logo": "/ERC_logo.png",
+    "descripcion": "Partido republicano, catalanista y de izquierda.",
+    "url": "https://www.esquerra.cat/"
+  },
+  "EH Bildu": {
+    "nombre": "EH Bildu",
+    "logo": "/EHB_logo.png",
+    "descripcion": "Coalición soberanista y de izquierda en Euskal Herria.",
+    "url": "https://ehbildu.eus/"
+  },
+  "BNG": {
+    "nombre": "Bloque Nacionalista Galego",
+    "logo": "/BNG_logo.svg.webp",
+    "descripcion": "Partido nacionalista gallego de izquierda.",
+    "url": "https://www.bng.gal/"
+  },
+  "Adelante": {
+    "nombre": "Adelante Andalucía",
+    "logo": "/AA_logo.jpg",
+    "descripcion": "Partido de izquierda, soberanista y andalucista.",
+    "url": "https://adelanteandalucia.org/"
+  },
+  "Compromís": {
+    "nombre": "Compromís",
+    "logo": "/Compromís_logo.svg.webp",
+    "descripcion": "Coalición valenciana de izquierda y ecologista.",
+    "url": "https://compromis.net/"
+  },
+  "Podemos": {
+    "nombre": "Podemos",
+    "logo": "/Podemos_logo.jpg",
+    "descripcion": "Partido político español de izquierda.",
+    "url": "https://podemos.info/"
+  },
+  "PNV": {
+    "nombre": "Partido Nacionalista Vasco",
+    "logo": "/PBV_logo.webp",
+    "descripcion": "Partido nacionalista vasco de centro y centroderecha.",
+    "url": "https://www.eaj-pnv.eus/"
+  },
+  "CC": {
+    "nombre": "Coalición Canaria",
+    "logo": "/CC_logo.svg.webp",
+    "descripcion": "Partido nacionalista canario.",
+    "url": "https://coalicioncanaria.org/"
+  }
+}

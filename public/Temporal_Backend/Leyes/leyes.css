@@ -1,0 +1,126 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  overflow: hidden;
+  color: #252525;
+  background: transparent;
+  font-family: Arial, sans-serif;
+}
+
+.leyes {
+  display: grid;
+  gap: 64px;
+}
+
+.leyes__grupo {
+  display: grid;
+  gap: 16px;
+}
+
+.leyes__actualizacion {
+  text-align: center;
+}
+
+.leyes__actualizacion-fecha {
+  display: inline-block;
+  margin: 0;
+  padding-bottom: 6px;
+  border-bottom: 2px solid #e34b43;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(24px, 6vw, 34px);
+  font-weight: 700;
+}
+
+.leyes__actualizacion-texto {
+  margin: 8px 0 0;
+  color: #777;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.leyes__grupo-titulo {
+  margin: 0;
+  padding-bottom: 10px;
+  border-bottom: 3px solid #e34b43;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(28px, 7vw, 38px);
+  line-height: 1.1;
+}
+
+.leyes__rejilla {
+  display: grid;
+  gap: 24px;
+}
+
+.leyes__tarjeta {
+  display: block;
+  overflow: hidden;
+  border: 1px solid #e5e5e5;
+  border-radius: 18px;
+  color: inherit;
+  background: #fff;
+  text-decoration: none;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.leyes__tarjeta:hover,
+.leyes__tarjeta:focus-visible {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 30px rgb(0 0 0 / 14%);
+}
+
+.leyes__tarjeta:focus-visible {
+  outline: 3px solid #252525;
+  outline-offset: 3px;
+}
+
+.leyes__foto {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  background: #303030;
+}
+
+.leyes__contenido {
+  padding: 20px;
+}
+
+.leyes__fecha {
+  display: block;
+  margin-bottom: 8px;
+  color: #e34b43;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.leyes__titulo {
+  margin: 0 0 10px;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(23px, 6vw, 30px);
+  line-height: 1.1;
+}
+
+.leyes__descripcion {
+  margin: 0;
+  color: #777;
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.leyes__estado {
+  margin: 0;
+  color: #777;
+  font-size: 14px;
+}
+
+@media (min-width: 700px) {
+  .leyes__rejilla {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
