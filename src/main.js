@@ -428,12 +428,6 @@ function insertarProgramaAleatorio() {
     throw new Error('No se pudo cargar un partido de Programas para el resultado.');
   }
 
-  const clasesColor = [...boton.classList].filter((clase) =>
-    clase.startsWith('programas__slot--'),
-  );
-  boton.classList.remove(...clasesColor);
-  boton.classList.add('programas__slot--gris');
-
   const componentePrograma = document.createElement('section');
   componentePrograma.className = 'programas dinamica-resultado__componente';
   componentePrograma.append(tarjeta, modal.cloneNode(true));
@@ -480,23 +474,51 @@ app.addEventListener('click', (evento) => {
     const imagenPrograma = dialogoPrograma?.querySelector('.programas__modal-imagen');
     const tituloPrograma = dialogoPrograma?.querySelector('#programas-modal-titulo');
     const etiquetaPrograma = dialogoPrograma?.querySelector('.programas__modal-etiqueta');
+    const descripcionPrograma = dialogoPrograma?.querySelector(
+      '.programas__modal-descripcion',
+    );
+    const enlacePrograma = dialogoPrograma?.querySelector('.programas__partido');
     const numeroPrograma = tarjetaPrograma.getAttribute('data-programa-slot');
-    const colorPrograma = tarjetaPrograma.getAttribute('data-color');
+    const nombrePrograma = tarjetaPrograma.getAttribute('data-nombre');
+    const descripcion = tarjetaPrograma.getAttribute('data-descripcion');
+    const logoPrograma = tarjetaPrograma.getAttribute('data-logo');
+    const urlPrograma = tarjetaPrograma.getAttribute('data-url');
 
     if (
       !(dialogoPrograma instanceof HTMLDialogElement) ||
-      !(imagenPrograma instanceof HTMLElement) ||
+      !(imagenPrograma instanceof HTMLImageElement) ||
       !(tituloPrograma instanceof HTMLElement) ||
       !(etiquetaPrograma instanceof HTMLElement) ||
+      !(descripcionPrograma instanceof HTMLElement) ||
+      !(enlacePrograma instanceof HTMLAnchorElement) ||
       !numeroPrograma ||
-      !colorPrograma
+      !nombrePrograma ||
+      !descripcion ||
+      !logoPrograma
     ) {
       throw new Error('No se pudo abrir la ficha del programa seleccionado.');
     }
 
-    imagenPrograma.dataset.color = colorPrograma;
-    tituloPrograma.textContent = `Partido ${numeroPrograma}`;
-    etiquetaPrograma.textContent = `Espacio ${numeroPrograma}`;
+    imagenPrograma.src = logoPrograma;
+    imagenPrograma.alt = `Logo de ${nombrePrograma}`;
+    tituloPrograma.textContent = nombrePrograma;
+    etiquetaPrograma.textContent = `Ficha ${numeroPrograma}`;
+    descripcionPrograma.textContent = descripcion;
+
+    if (urlPrograma) {
+      enlacePrograma.href = urlPrograma;
+      enlacePrograma.removeAttribute('aria-disabled');
+      enlacePrograma.removeAttribute('title');
+      enlacePrograma.target = '_blank';
+      enlacePrograma.rel = 'noopener noreferrer';
+    } else {
+      enlacePrograma.href = '#programas';
+      enlacePrograma.setAttribute('aria-disabled', 'true');
+      enlacePrograma.title = 'El enlace oficial no está disponible';
+      enlacePrograma.removeAttribute('target');
+      enlacePrograma.removeAttribute('rel');
+    }
+
     dialogoPrograma.onclose = () => {
       dialogoPrograma.classList.remove(
         'programas__modal--abierta',
