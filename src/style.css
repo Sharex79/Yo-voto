@@ -139,6 +139,29 @@ body::before {
   line-height: 1.65;
 }
 
+.portada__manifiesto,
+.quienes__hero,
+.quienes__marca,
+.quienes__contenido,
+.programas__introduccion,
+.dinamica__introduccion,
+.leyes__contenido {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+@media (hover: hover) {
+  .portada__manifiesto:hover,
+  .quienes__hero:hover,
+  .quienes__marca:hover,
+  .quienes__contenido:hover,
+  .programas__introduccion:hover,
+  .dinamica__introduccion:hover,
+  .leyes__contenido:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px rgb(34 49 85 / 20%);
+  }
+}
+
 @keyframes page-content-desaparece {
   to {
     opacity: 0;
