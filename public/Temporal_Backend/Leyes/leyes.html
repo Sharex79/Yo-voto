@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Base de datos de leyes</title>
-    <link rel="stylesheet" href="/Temporal_Backend/Leyes/leyes.css?v=3" />
+    <link rel="stylesheet" href="/Temporal_Backend/Leyes/leyes.css?v=5" />
   </head>
   <body>
     <main class="leyes" aria-live="polite">
@@ -71,6 +71,114 @@
         return tarjeta;
       }
 
+      function crearElemento(ley) {
+        const elemento = document.createElement('article');
+        elemento.className = 'leyes__elemento';
+
+        const boton = document.createElement('button');
+        boton.className = 'leyes__detalle';
+        boton.type = 'button';
+        boton.textContent = 'Información detallada';
+        boton.style.width = '220px';
+        boton.style.height = '44px';
+        boton.style.minWidth = '220px';
+        boton.style.maxWidth = '220px';
+        boton.style.minHeight = '44px';
+        boton.style.maxHeight = '44px';
+        boton.setAttribute('aria-label', `Ver información detallada de ${ley.titulo}`);
+        boton.addEventListener('click', () => abrirModal(ley));
+
+        elemento.append(crearTarjeta(ley), boton);
+        return elemento;
+      }
+
+      function crearModal() {
+        const parentDocument = window.parent.document;
+        const existente = parentDocument.querySelector('[data-leyes-modal]');
+        if (existente) {
+          return {
+            modal: existente,
+            foto: existente.querySelector('.leyes__modal-foto'),
+            titulo: existente.querySelector('.leyes__modal-titulo'),
+          };
+        }
+
+        const modal = parentDocument.createElement('dialog');
+        modal.className = 'leyes__modal';
+        modal.dataset.leyesModal = '';
+        modal.setAttribute('aria-labelledby', 'leyes-modal-titulo');
+
+        const contenido = parentDocument.createElement('div');
+        contenido.className = 'leyes__modal-contenido';
+
+        const cerrar = parentDocument.createElement('button');
+        cerrar.className = 'leyes__modal-cerrar';
+        cerrar.type = 'button';
+        cerrar.textContent = '×';
+        cerrar.setAttribute('aria-label', 'Cerrar información detallada');
+
+        const foto = parentDocument.createElement('img');
+        foto.className = 'leyes__modal-foto';
+        foto.alt = '';
+
+        const titulo = parentDocument.createElement('p');
+        titulo.className = 'leyes__modal-titulo';
+        titulo.id = 'leyes-modal-titulo';
+
+        contenido.append(cerrar, foto, titulo);
+        modal.append(contenido);
+        parentDocument.body.append(modal);
+
+        const cerrarModal = () => {
+          if (!modal.open || modal.classList.contains('is-closing')) {
+            return;
+          }
+
+          modal.classList.add('is-closing');
+          modal.addEventListener(
+            'animationend',
+            () => {
+              modal.classList.remove('is-closing');
+              modal.close();
+            },
+            { once: true },
+          );
+        };
+
+        cerrar.addEventListener('click', cerrarModal);
+        modal.addEventListener('cancel', (evento) => {
+          evento.preventDefault();
+          cerrarModal();
+        });
+        modal.addEventListener('click', (evento) => {
+          if (evento.target === modal) {
+            cerrarModal();
+          }
+        });
+        modal.addEventListener('close', () => {
+          parentDocument.body.style.overflow = modal.dataset.bodyOverflow || '';
+          parentDocument.documentElement.style.overflow =
+            modal.dataset.htmlOverflow || '';
+        });
+
+        return { modal, foto, titulo };
+      }
+
+      const modal = crearModal();
+
+      function abrirModal(ley) {
+        const parentDocument = window.parent.document;
+        modal.foto.src = '/Ley_genérica.png';
+        modal.foto.alt = `Información detallada de ${ley.titulo}`;
+        modal.titulo.textContent = ley.titulo;
+        modal.modal.dataset.bodyOverflow = parentDocument.body.style.overflow;
+        modal.modal.dataset.htmlOverflow =
+          parentDocument.documentElement.style.overflow;
+        parentDocument.body.style.overflow = 'hidden';
+        parentDocument.documentElement.style.overflow = 'hidden';
+        modal.modal.showModal();
+      }
+
       async function cargarLeyes() {
         try {
           const respuesta = await fetch('/Temporal_Backend/Leyes/leyes.json');
@@ -83,7 +191,7 @@
             throw new Error('leyes.json debe contener una lista.');
           }
 
-          const tarjetas = leyes.map((ley) => {
+          const elementos = leyes.map((ley) => {
             if (
               typeof ley.titulo !== 'string' ||
               typeof ley.descripcion !== 'string' ||
@@ -94,7 +202,7 @@
             ) {
               throw new Error('Una fila de leyes.json tiene campos inválidos.');
             }
-            return crearTarjeta(ley);
+            return crearElemento(ley);
           });
 
           const grupos = [
@@ -137,8 +245,8 @@
             const rejilla = document.createElement('div');
             rejilla.className = 'leyes__rejilla';
             rejilla.append(
-              ...tarjetas.filter(
-                (tarjeta, indice) => leyes[indice].estado === grupo.estado,
+              ...elementos.filter(
+                (elemento, indice) => leyes[indice].estado === grupo.estado,
               ),
             );
 
